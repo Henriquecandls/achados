@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados — Procurar objeto</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="painel.html"><span class="brand-icon"><img src="images/logo.svg" alt=""></span> achados<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="painel.html">Começar</a>
+      <a class="current" href="objetos-perdidos.html" aria-current="page">Procurar objeto</a>
+      <a href="registar.html">Registar objeto</a>
+      <a href="mensagens.html">Mensagens</a>
+      <a href="perfil.html">Os meus objetos</a>
+    </nav>
+    <a class="avatar" href="perfil.html" aria-label="Abrir os meus objetos">H</a>
+  </header>
+
+  <main class="page">
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">PASSO 1 DE 2</p>
+        <h1>Procurar o meu objeto</h1>
+        <p>Leia os nomes e locais. Quando encontrar o seu objeto, clique em “É o meu objeto”.</p>
+      </div>
+      <span class="count-pill" id="object-count">6 objetos</span>
+    </section>
+
+    <section class="search-panel card" aria-label="Pesquisar objetos">
+      <div>
+        <label for="object-search">Escrever o que procura</label>
+        <input id="object-search" type="search" placeholder="Ex.: telemóvel, carteira, mochila">
+      </div>
+      <div>
+        <label for="category-filter">Tipo de objeto</label>
+        <select id="category-filter">
+          <option value="all">Todos os tipos</option>
+          <option value="electronics">Eletrónica</option>
+          <option value="accessories">Acessórios</option>
+          <option value="bags">Mochilas</option>
+        </select>
+      </div>
+      <div>
+        <label for="location-filter">Localização na Madeira</label>
+        <select id="location-filter">
+          <option value="all">Toda a Madeira</option>
+          <option value="funchal">Funchal</option>
+          <option value="camara-lobos">Câmara de Lobos</option>
+          <option value="santa-cruz">Santa Cruz</option>
+          <option value="machico">Machico</option>
+          <option value="canico">Caniço</option>
+          <option value="ribeira-brava">Ribeira Brava</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="madeira-section card" aria-labelledby="map-title">
+      <div class="map-heading">
+        <div>
+          <p class="eyebrow">LOCALIZAÇÃO</p>
+          <h2 id="map-title">Onde foram encontrados?</h2>
+          <p>Clique num ponto do mapa para ver apenas os objetos desse local.</p>
+        </div>
+        <button class="map-reset" id="map-reset" type="button">Ver toda a Madeira</button>
+      </div>
+      <div class="madeira-map" role="region" aria-label="Mapa simplificado da Madeira com locais dos objetos perdidos">
+        <span class="map-ocean-label">OCEANO ATLÂNTICO</span>
+        <div class="madeira-island" aria-hidden="true"></div>
+        <button class="map-pin" type="button" data-location="funchal" style="--x: 38%; --y: 61%;" aria-label="Filtrar por Funchal" aria-pressed="false"><span>Funchal</span></button>
+        <button class="map-pin" type="button" data-location="camara-lobos" style="--x: 27%; --y: 70%;" aria-label="Filtrar por Câmara de Lobos" aria-pressed="false"><span>Câmara de Lobos</span></button>
+        <button class="map-pin" type="button" data-location="santa-cruz" style="--x: 66%; --y: 50%;" aria-label="Filtrar por Santa Cruz" aria-pressed="false"><span>Santa Cruz</span></button>
+        <button class="map-pin" type="button" data-location="machico" style="--x: 82%; --y: 40%;" aria-label="Filtrar por Machico" aria-pressed="false"><span>Machico</span></button>
+        <button class="map-pin" type="button" data-location="canico" style="--x: 55%; --y: 55%;" aria-label="Filtrar por Caniço" aria-pressed="false"><span>Caniço</span></button>
+        <button class="map-pin" type="button" data-location="ribeira-brava" style="--x: 19%; --y: 56%;" aria-label="Filtrar por Ribeira Brava" aria-pressed="false"><span>Ribeira Brava</span></button>
+      </div>
+      <p class="map-help">Os pontos mostram uma localização aproximada. Não são mostrados dados pessoais.</p>
+    </section>
+
+    <section class="objects-grid" id="objects-grid" aria-live="polite">
+      <article class="object-card card" data-category="electronics" data-location="funchal" data-search="telemóvel capa preta autocarro funchal">
+        <div class="object-card-top"><span class="object-icon"><img src="images/phone.svg" alt=""></span><span class="object-status">PERDIDO</span></div>
+        <h2>Telemóvel com capa preta</h2>
+        <p>Funchal · Autocarro n.º 4 · 21/11, 18:30</p>
+        <a class="primary-button" href="detalhe.html?object=phone">É o meu objeto <img class="button-icon" src="images/arrow.svg" alt=""></a>
+      </article>
+      <article class="object-card card" data-category="accessories" data-location="camara-lobos" data-search="carteira castanha praça município câmara de lobos">
+        <div class="object-card-top"><span class="object-icon"><img src="images/wallet.svg" alt=""></span><span class="object-status">PERDIDO</span></div>
+        <h2>Carteira castanha</h2>
+        <p>Câmara de Lobos · Praça do Município · 20/11</p>
+        <a class="primary-button" href="detalhe.html?object=wallet">É o meu objeto <img class="button-icon" src="images/arrow.svg" alt=""></a>
+      </article>
+      <article class="object-card card" data-category="bags" data-location="santa-cruz" data-search="mochila azul biblioteca municipal santa cruz">
+        <div class="object-card-top"><span class="object-icon"><img src="images/bag.svg" alt=""></span><span class="object-status">PERDIDO</span></div>
+        <h2>Mochila azul</h2>
+        <p>Santa Cruz · Biblioteca Municipal · 19/11</p>
+        <a class="primary-button" href="detalhe.html?object=bag">É o meu objeto <img class="button-icon" src="images/arrow.svg" alt=""></a>
+      </article>
+      <article class="object-card card" data-category="electronics" data-location="machico" data-search="auscultadores sem fios ginásio machico">
+        <div class="object-card-top"><span class="object-icon"><img src="images/headphones.svg" alt=""></span><span class="object-status">PERDIDO</span></div>
+        <h2>Auscultadores sem fios</h2>
+        <p>Machico · Ginásio Municipal · 18/11</p>
+        <a class="primary-button" href="detalhe.html?object=phone">É o meu objeto <img class="button-icon" src="images/arrow.svg" alt=""></a>
+      </article>
+      <article class="object-card card" data-category="accessories" data-location="canico" data-search="óculos armação preta café caniço">
+        <div class="object-card-top"><span class="object-icon"><img src="images/glasses.svg" alt=""></span><span class="object-status">PERDIDO</span></div>
+        <h2>Óculos com armação preta</h2>
+        <p>Caniço · Café Central · 17/11</p>
+        <a class="primary-button" href="detalhe.html?object=wallet">É o meu objeto <img class="button-icon" src="images/arrow.svg" alt=""></a>
+      </article>
+      <article class="object-card card" data-category="accessories" data-location="ribeira-brava" data-search="garrafa térmica verde jardim ribeira brava">
+        <div class="object-card-top"><span class="object-icon"><img src="images/bottle.svg" alt=""></span><span class="object-status">PERDIDO</span></div>
+        <h2>Garrafa térmica verde</h2>
+        <p>Ribeira Brava · Jardim Municipal · 16/11</p>
+        <a class="primary-button" href="detalhe.html?object=bag">É o meu objeto <img class="button-icon" src="images/arrow.svg" alt=""></a>
+      </article>
+    </section>
+    <p class="empty-state card" id="empty-state" hidden>Não encontramos objetos. Experimente escrever outra palavra ou escolher “Todos os tipos”.</p>
+    <section class="empty-state card" aria-labelledby="not-found-title">
+      <h2 id="not-found-title">Não encontrou o seu objeto?</h2>
+      <p>Se verificou a lista e não encontrou o objeto, pode criar o registo.</p>
+      <a class="primary-button" href="registar.html?type=lost">Criar registo do objeto perdido</a>
+    </section>
+  </main>
+
+  <script>
+    const search = document.querySelector("#object-search");
+    const filter = document.querySelector("#category-filter");
+    const locationFilter = document.querySelector("#location-filter");
+    const cards = [...document.querySelectorAll(".object-card")];
+    const empty = document.querySelector("#empty-state");
+    const count = document.querySelector("#object-count");
+
+    function updateObjects() {
+      const normalizeText = (text) => text
+        .toLocaleLowerCase("pt-PT")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+      const query = normalizeText(search.value.trim());
+      let visible = 0;
+      cards.forEach((card) => {
+        const categoryMatches = filter.value === "all" || card.dataset.category === filter.value;
+        const locationMatches = locationFilter.value === "all" || card.dataset.location === locationFilter.value;
+        const searchMatches = !query || normalizeText(card.dataset.search).includes(query);
+        const show = categoryMatches && locationMatches && searchMatches;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      empty.hidden = visible > 0;
+      count.textContent = `${visible} ${visible === 1 ? "objeto" : "objetos"}`;
+      document.querySelectorAll(".map-pin").forEach((pin) => {
+        const selected = locationFilter.value === pin.dataset.location;
+        pin.classList.toggle("active", selected);
+        pin.setAttribute("aria-pressed", String(selected));
+      });
+    }
+    search.addEventListener("input", updateObjects);
+    filter.addEventListener("change", updateObjects);
+    locationFilter.addEventListener("change", updateObjects);
+
+    document.querySelectorAll(".map-pin").forEach((pin) => {
+      pin.addEventListener("click", () => {
+        locationFilter.value = pin.dataset.location;
+        updateObjects();
+        document.querySelector("#objects-grid").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.querySelector("#map-reset").addEventListener("click", () => {
+      locationFilter.value = "all";
+      updateObjects();
+    });
+  </script>
+</body>
+</html>

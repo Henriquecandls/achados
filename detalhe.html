@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados — Confirmar objeto</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="painel.html"><span class="brand-icon"><img src="images/logo.svg" alt=""></span> achados<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="painel.html">Começar</a>
+      <a class="current" href="objetos-perdidos.html">Procurar objeto</a>
+      <a href="registar.html">Registar objeto</a>
+      <a href="mensagens.html">Mensagens</a>
+      <a href="perfil.html">Os meus objetos</a>
+    </nav>
+    <a class="avatar" href="perfil.html" aria-label="Abrir os meus objetos">H</a>
+  </header>
+
+  <main class="page detail-layout">
+    <section class="object-summary card" aria-labelledby="object-title">
+      <div class="object-summary-icon" id="object-icon" aria-hidden="true"><img src="images/phone.svg" alt=""></div>
+      <p class="eyebrow">OBJETO PERDIDO</p>
+      <h1 id="object-title">Telemóvel com capa preta</h1>
+      <p id="object-description">Autocarro n.º 4 · 21/11, 18:30<br>O objeto foi anunciado por um utilizador.</p>
+    </section>
+
+    <div>
+      <section class="detail-card card" aria-labelledby="validation-title">
+        <p class="eyebrow">PASSO 2 DE 2</p>
+        <h2 id="validation-title">Confirmar que é o seu objeto</h2>
+        <p class="intro">Escolha o objeto perdido que procura. Depois responda às perguntas simples.</p>
+        <form id="validation-form">
+          <label class="field" for="lost-object">Qual é o seu objeto perdido?
+            <select id="lost-object" name="lost-object" required>
+              <option value="">Escolher objeto</option>
+              <option value="phone">Telemóvel com capa preta</option>
+              <option value="wallet">Carteira castanha</option>
+              <option value="bag">Mochila azul</option>
+            </select>
+          </label>
+          <div id="object-questions" hidden>
+            <p class="selected-object" id="selected-object"></p>
+            <div id="question-fields"></div>
+            <button class="primary-button" type="submit">Enviar respostas <img class="button-icon" src="images/arrow.svg" alt=""></button>
+          </div>
+          <p class="feedback" id="validation-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="detail-card card" aria-labelledby="messages-title">
+        <h2 id="messages-title">Falar com quem encontrou</h2>
+        <p class="intro">Pode conversar sem mostrar os seus dados pessoais.</p>
+        <div class="message-callout">
+          <span><strong>Utilizador anónimo #A12</strong><small>Sobre este objeto</small></span>
+          <a class="secondary-button" href="mensagens.html">Abrir mensagens <img class="button-icon" src="images/arrow.svg" alt=""></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const definitions = {
+      phone: {
+        name: "Telemóvel com capa preta",
+        icon: "images/phone.svg",
+        description: "Autocarro n.º 4 · 21/11, 18:30",
+        questions: ["Qual é a marca e o modelo?", "Que imagem está no ecrã?", "Que detalhe existe na capa?"]
+      },
+      wallet: {
+        name: "Carteira castanha",
+        icon: "images/wallet.svg",
+        description: "Praça do Município · 20/11, 12:10",
+        questions: ["De que cor é a carteira?", "Que documento está dentro?", "Que símbolo aparece na carteira?"]
+      },
+      bag: {
+        name: "Mochila azul",
+        icon: "images/bag.svg",
+        description: "Biblioteca Municipal · 19/11, 16:45",
+        questions: ["Que marca aparece na mochila?", "Que objeto está no bolso frontal?", "Que detalhe distingue a mochila?"]
+      }
+    };
+
+    const select = document.querySelector("#lost-object");
+    const questions = document.querySelector("#object-questions");
+    const fields = document.querySelector("#question-fields");
+    const selected = document.querySelector("#selected-object");
+    const feedback = document.querySelector("#validation-feedback");
+    const title = document.querySelector("#object-title");
+    const icon = document.querySelector("#object-icon");
+    const description = document.querySelector("#object-description");
+
+    function loadObject(key) {
+      const object = definitions[key];
+      fields.replaceChildren();
+      feedback.textContent = "";
+      if (!object) {
+        questions.hidden = true;
+        return;
+      }
+      title.textContent = object.name;
+      icon.replaceChildren();
+      const image = document.createElement("img");
+      image.src = object.icon;
+      image.alt = "";
+      icon.append(image);
+      description.textContent = object.description;
+      selected.textContent = `Perguntas para: ${object.name}`;
+      object.questions.forEach((question, index) => {
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        label.textContent = question;
+        label.htmlFor = `answer-${index}`;
+        input.id = `answer-${index}`;
+        input.name = `answer-${index}`;
+        input.type = "text";
+        input.placeholder = "Escreva a resposta";
+        input.required = true;
+        label.append(input);
+        fields.append(label);
+      });
+      questions.hidden = false;
+      fields.querySelector("input").focus();
+    }
+
+    select.addEventListener("change", () => loadObject(select.value));
+    const requested = new URLSearchParams(window.location.search).get("object");
+    if (definitions[requested]) {
+      select.value = requested;
+      loadObject(requested);
+    }
+
+    document.querySelector("#validation-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      feedback.textContent = "Respostas enviadas. A confirmação ficará pendente de análise.";
+    });
+  </script>
+</body>
+</html>

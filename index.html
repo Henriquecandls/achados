@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados — Entrar</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="login-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-icon"><img src="images/logo.svg" alt=""></span> achados<span>.</span></a>
+    <nav aria-label="Ajuda">
+      <a href="ajuda.html">Precisa de ajuda?</a>
+    </nav>
+  </header>
+
+  <main class="login-main">
+    <section class="login-welcome">
+      <p class="eyebrow">BEM-VINDO AO ACHADOS</p>
+      <h1>Encontre o que perdeu<br>ou ajude alguém a reencontrar.</h1>
+      <p>Este sítio foi pensado para ser simples. Escolha o que quer fazer e siga as instruções no ecrã.</p>
+      <div class="login-steps" aria-label="Como funciona">
+        <div class="login-step"><span>1</span>Entre na sua conta</div>
+        <div class="login-step"><span>2</span>Escolha “Procurar” ou “Registar”</div>
+        <div class="login-step"><span>3</span>Continue pelo botão grande</div>
+      </div>
+    </section>
+
+    <section class="login-card card" aria-labelledby="login-title">
+      <p class="eyebrow">A SUA CONTA</p>
+      <h2 id="login-title">Entrar</h2>
+      <p>Escreva o seu e-mail e palavra-passe.</p>
+      <form action="painel.html">
+        <label class="field" for="email">E-mail<input id="email" name="email" type="email" placeholder="nome@exemplo.pt" required></label>
+        <label class="field" for="password">Palavra-passe<input id="password" name="password" type="password" placeholder="Escreva a sua palavra-passe" required></label>
+        <label class="remember"><input type="checkbox" name="remember"> Manter sessão iniciada</label>
+        <button class="primary-button" type="submit">Entrar <img class="button-icon" src="images/arrow.svg" alt=""></button>
+      </form>
+      <div class="divider"><span>ou</span></div>
+      <a class="secondary-button google-button" href="painel.html"><b>G</b> Entrar com Google</a>
+      <p class="signup">Ainda não tem conta? <a href="painel.html">Criar conta</a></p>
+    </section>
+  </main>
+
+  <footer class="footer"><span>© 2026 Achados</span><span>Uma comunidade, muitos reencontros.</span><a href="ajuda.html">Ajuda</a></footer>
+</body>
+</html>

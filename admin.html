@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados — Administração</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="painel.html"><span class="brand-icon"><img src="images/logo.svg" alt=""></span> achados<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="painel.html">Início</a>
+      <a href="painel.html#registar">Registar</a>
+      <a href="perfil.html">Os meus objetos</a>
+      <a href="mensagens.html">Mensagens</a>
+    </nav>
+    <a class="notification" href="#reports-view" aria-label="3 notificações" data-open-view="reports">🔔 <span>3</span></a>
+    <a class="admin-badge" href="#admin-profile"><img src="images/admin.svg" alt=""> Admin</a>
+    <a class="avatar" id="admin-profile" href="perfil.html" aria-label="Perfil de administrador">H</a>
+  </header>
+
+  <main class="admin-layout">
+    <aside class="sidebar">
+      <p class="eyebrow">ESPAÇO DE GESTÃO</p>
+      <h1>Administração</h1>
+      <nav class="admin-nav" aria-label="Navegação de administração">
+        <button class="admin-nav-item active" type="button" aria-current="page" data-admin-view="overview"><img src="images/overview.svg" alt="">Visão geral</button>
+        <button class="admin-nav-item" type="button" data-admin-view="objects"><img src="images/bag.svg" alt="">Objetos</button>
+        <button class="admin-nav-item" type="button" data-admin-view="users"><img src="images/users.svg" alt="">Utilizadores</button>
+        <button class="admin-nav-item" type="button" data-admin-view="reports"><img src="images/reports.svg" alt="">Denúncias <b id="sidebar-report-count">2</b></button>
+        <button class="admin-nav-item" type="button" data-admin-view="settings"><img src="images/settings.svg" alt="">Definições</button>
+      </nav>
+      <a class="back-link" href="perfil.html">← Voltar ao perfil</a>
+    </aside>
+
+    <section class="workspace" aria-live="polite">
+      <section class="admin-view" id="overview-view" data-title="Visão geral">
+        <div class="page-heading">
+          <div><p class="eyebrow">RESUMO DA COMUNIDADE</p><h2>Visão geral</h2></div>
+          <span class="updated-label"><span></span> Dados atualizados agora</span>
+        </div>
+        <div class="metrics">
+          <article class="metric-card"><span class="metric-icon objects-icon"><img src="images/bag.svg" alt=""></span><div><strong>268</strong><small>Objetos registados</small></div></article>
+          <article class="metric-card"><span class="metric-icon users-icon"><img src="images/users.svg" alt=""></span><div><strong>412</strong><small>Utilizadores</small></div></article>
+          <article class="metric-card"><span class="metric-icon reports-icon"><img src="images/reports.svg" alt=""></span><div><strong class="report-total">2</strong><small>Denúncias pendentes</small></div></article>
+        </div>
+        <section class="card reports-card">
+          <div class="card-heading"><div><p class="eyebrow">REVISÃO NECESSÁRIA</p><h3>Denúncias pendentes</h3></div><button class="text-action" type="button" data-open-view="reports">Ver todas <img class="button-icon" src="images/arrow.svg" alt=""></button></div>
+          <div class="report-list">
+            <article class="report-row" data-report>
+              <span class="report-art phone-art"><img src="images/phone.svg" alt=""></span>
+              <div class="report-copy"><strong>Anúncio suspeito</strong><span>Telemóvel · #A45</span><details><summary>Ver detalhes</summary><p>Denúncia recebida por informação possivelmente enganadora. Submetida hoje.</p></details></div>
+              <div class="report-actions"><button class="button secondary" type="button" data-open-view="objects">Analisar</button><button class="button dark" type="button" data-resolve-report>Resolver</button></div>
+            </article>
+            <article class="report-row" data-report>
+              <span class="report-art bag-art"><img src="images/bag.svg" alt=""></span>
+              <div class="report-copy"><strong>Informação incorreta</strong><span>Mochila · #B12</span><details><summary>Ver detalhes</summary><p>Utilizador indicou que a localização do anúncio está incorreta. Submetida ontem.</p></details></div>
+              <div class="report-actions"><button class="button secondary" type="button" data-open-view="objects">Analisar</button><button class="button dark" type="button" data-resolve-report>Resolver</button></div>
+            </article>
+          </div>
+          <p class="empty-state" hidden>Não há denúncias pendentes. A comunidade está em dia.</p>
+        </section>
+      </section>
+
+      <section class="admin-view" id="objects-view" data-title="Objetos" hidden>
+        <div class="page-heading"><div><p class="eyebrow">ANÚNCIOS DA COMUNIDADE</p><h2>Objetos</h2></div><span class="count-pill">268 registos</span></div>
+        <section class="card">
+          <div class="card-heading"><div><p class="eyebrow">GESTÃO DE ANÚNCIOS</p><h3>Registos recentes</h3></div></div>
+          <div class="table-list">
+            <article class="table-row"><span class="report-art keys-art"><img src="images/key.svg" alt=""></span><span class="table-main"><strong>Chaves com porta-chaves azul</strong><small>Encontrado · Funchal · #C18</small></span><span class="status stored">Guardado</span><a class="button secondary" href="detalhe.html">Ver detalhe</a></article>
+            <article class="table-row"><span class="report-art phone-art"><img src="images/phone.svg" alt=""></span><span class="table-main"><strong>Telemóvel com capa preta</strong><small>Perdido · Funchal · #A45</small></span><span class="status pending">À procura</span><button class="button secondary" type="button" data-open-view="reports">Ver denúncia</button></article>
+            <article class="table-row"><span class="report-art bag-art"><img src="images/bag.svg" alt=""></span><span class="table-main"><strong>Mochila azul</strong><small>Encontrado · Câmara de Lobos · #B12</small></span><span class="status stored">Guardado</span><button class="button secondary" type="button" data-open-view="reports">Ver denúncia</button></article>
+          </div>
+        </section>
+      </section>
+
+      <section class="admin-view" id="users-view" data-title="Utilizadores" hidden>
+        <div class="page-heading"><div><p class="eyebrow">CONTAS DA COMUNIDADE</p><h2>Utilizadores</h2></div><span class="count-pill">412 contas</span></div>
+        <section class="card">
+          <div class="card-heading"><div><p class="eyebrow">MEMBROS RECENTES</p><h3>Atividade de utilizadores</h3></div></div>
+          <div class="table-list">
+            <article class="table-row"><span class="user-avatar">M</span><span class="table-main"><strong>Mariana Costa</strong><small>mariana@exemplo.pt · Membro desde nov. 2026</small></span><span class="status stored">Ativa</span><button class="button secondary" type="button" data-user-action>Ver perfil</button></article>
+            <article class="table-row"><span class="user-avatar">R</span><span class="table-main"><strong>Rui Fernandes</strong><small>rui@exemplo.pt · Membro desde out. 2026</small></span><span class="status stored">Ativo</span><button class="button secondary" type="button" data-user-action>Ver perfil</button></article>
+            <article class="table-row"><span class="user-avatar">A</span><span class="table-main"><strong>Ana Martins</strong><small>ana@exemplo.pt · Membro desde set. 2026</small></span><span class="status pending">Em revisão</span><button class="button secondary" type="button" data-user-action>Ver perfil</button></article>
+          </div>
+          <p class="inline-feedback" id="user-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section class="admin-view" id="reports-view" data-title="Denúncias" hidden>
+        <div class="page-heading"><div><p class="eyebrow">SEGURANÇA DA COMUNIDADE</p><h2>Denúncias</h2></div><span class="count-pill"><span class="report-total">2</span> pendentes</span></div>
+        <section class="card">
+          <div class="card-heading"><div><p class="eyebrow">REVISÃO NECESSÁRIA</p><h3>Denúncias por analisar</h3></div></div>
+          <div class="report-list reports-list-full">
+            <article class="report-row" data-report><span class="report-art phone-art"><img src="images/phone.svg" alt=""></span><div class="report-copy"><strong>Anúncio suspeito</strong><span>Telemóvel · #A45 · Recebida hoje</span><details><summary>Ver detalhes</summary><p>Denúncia recebida por informação possivelmente enganadora.</p></details></div><div class="report-actions"><button class="button secondary" type="button" data-open-view="objects">Analisar</button><button class="button dark" type="button" data-resolve-report>Resolver</button></div></article>
+            <article class="report-row" data-report><span class="report-art bag-art"><img src="images/bag.svg" alt=""></span><div class="report-copy"><strong>Informação incorreta</strong><span>Mochila · #B12 · Recebida ontem</span><details><summary>Ver detalhes</summary><p>Utilizador indicou que a localização do anúncio está incorreta.</p></details></div><div class="report-actions"><button class="button secondary" type="button" data-open-view="objects">Analisar</button><button class="button dark" type="button" data-resolve-report>Resolver</button></div></article>
+          </div>
+          <p class="empty-state" hidden>Não há denúncias pendentes. A comunidade está em dia.</p>
+        </section>
+      </section>
+
+      <section class="admin-view" id="settings-view" data-title="Definições" hidden>
+        <div class="page-heading"><div><p class="eyebrow">PREFERÊNCIAS DA PLATAFORMA</p><h2>Definições</h2></div></div>
+        <section class="card settings-card">
+          <div class="card-heading"><div><p class="eyebrow">CONFIGURAÇÃO</p><h3>Notificações de administração</h3></div></div>
+          <form id="settings-form">
+            <label class="setting-row"><span><strong>Denúncias novas</strong><small>Receber um aviso quando uma denúncia for submetida.</small></span><input type="checkbox" checked></label>
+            <label class="setting-row"><span><strong>Resumo semanal</strong><small>Receber um resumo da atividade da comunidade.</small></span><input type="checkbox" checked></label>
+            <button class="button dark save-settings" type="submit">Guardar preferências</button>
+            <p class="inline-feedback" id="settings-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const adminNavItems = [...document.querySelectorAll(".admin-nav-item")];
+    const adminViews = [...document.querySelectorAll(".admin-view")];
+
+    function showAdminView(name) {
+      adminNavItems.forEach((item) => {
+        const selected = item.dataset.adminView === name;
+        item.classList.toggle("active", selected);
+        if (selected) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      });
+      adminViews.forEach((view) => {
+        view.hidden = view.id !== `${name}-view`;
+      });
+    }
+
+    adminNavItems.forEach((item) => {
+      item.addEventListener("click", () => showAdminView(item.dataset.adminView));
+    });
+
+    document.querySelectorAll("[data-open-view]").forEach((button) => {
+      button.addEventListener("click", () => showAdminView(button.dataset.openView));
+    });
+
+    function updateReportCount() {
+      const count = document.querySelectorAll("#reports-view [data-report]").length;
+      document.querySelectorAll(".report-total, #sidebar-report-count").forEach((element) => {
+        element.textContent = String(count);
+      });
+      document.querySelectorAll(".empty-state").forEach((element) => {
+        element.hidden = count > 0;
+      });
+    }
+
+    document.querySelectorAll("[data-resolve-report]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const reportTitle = button.closest("[data-report]").querySelector(".report-copy strong").textContent;
+        document.querySelectorAll("[data-report]").forEach((report) => {
+          if (report.querySelector(".report-copy strong").textContent === reportTitle) report.remove();
+        });
+        updateReportCount();
+      });
+    });
+
+    document.querySelectorAll("[data-user-action]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const name = button.closest(".table-row").querySelector(".table-main strong").textContent;
+        document.querySelector("#user-feedback").textContent = `Perfil de ${name}: vista de demonstração.`;
+      });
+    });
+
+    document.querySelector("#settings-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#settings-feedback").textContent = "Preferências guardadas neste protótipo.";
+    });
+  </script>
+</body>
+</html>

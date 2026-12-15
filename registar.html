@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados — Registar objeto</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="painel.html"><span class="brand-icon"><img src="images/logo.svg" alt=""></span> achados<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="painel.html">Começar</a>
+      <a href="objetos-perdidos.html">Procurar objeto</a>
+      <a class="current" href="registar.html" aria-current="page">Registar objeto</a>
+      <a href="mensagens.html">Mensagens</a>
+      <a href="perfil.html">Os meus objetos</a>
+    </nav>
+    <a class="avatar" href="perfil.html" aria-label="Abrir os meus objetos">H</a>
+  </header>
+
+  <main class="page register-layout">
+    <section class="register-form card" id="start-choice" aria-labelledby="start-title">
+      <p class="eyebrow">REGISTAR OBJETO</p>
+      <h1 id="start-title">O que aconteceu?</h1>
+      <p>Escolha uma opção. A próxima etapa será simples.</p>
+      <div class="type-choice start-options" role="group" aria-label="O que aconteceu">
+        <button type="button" data-start-type="lost">
+          <span class="option-icon"><img src="images/search.svg" alt=""></span>
+          <span class="option-copy"><strong>Perdi um objeto</strong><small>Quero procurar algo que perdi</small></span>
+        </button>
+        <button type="button" data-start-type="found">
+          <span class="option-icon"><img src="images/plus.svg" alt=""></span>
+          <span class="option-copy"><strong>Encontrei um objeto</strong><small>Quero ajudar alguém a encontrar</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="search-check card" id="search-check" aria-labelledby="search-check-title" hidden>
+      <p class="eyebrow">ANTES DE REGISTAR</p>
+      <h1 id="search-check-title" tabindex="-1">Já procurou aqui?</h1>
+      <p>Se já procurou o objeto na lista, abra os objetos perdidos. Se não, continue para o registo.</p>
+      <div class="search-check-actions">
+        <a class="primary-button" href="registar.html?type=lost">Sim, já procurei</a>
+        <a class="secondary-button" href="objetos-perdidos.html">Não</a>
+      </div>
+    </section>
+
+    <section class="register-form card" id="register-form-card" aria-labelledby="register-title" hidden>
+      <p class="eyebrow">REGISTAR OBJETO</p>
+      <h1 id="register-title">O que aconteceu?</h1>
+      <p>Escolha a primeira opção e preencha os campos simples.</p>
+      <form id="register-form">
+        <p class="current-type" id="current-type">Está a registar: objeto perdido</p>
+        <label class="field" for="description">Descrever o objeto<input id="description" name="description" type="text" placeholder="Ex.: Chaves com porta-chaves azul" required></label>
+        <div class="form-row">
+          <label class="field" for="category">Tipo de objeto<select id="category" name="category" required><option value="">Escolher tipo</option><option>Chaves</option><option>Telemóvel</option><option>Carteira</option><option>Mochila</option></select></label>
+          <label class="field" for="date">Quando aconteceu?<input id="date" name="date" type="date" required></label>
+        </div>
+        <label class="field" for="location">Onde aconteceu?<input id="location" name="location" type="text" placeholder="Ex.: Jardim Municipal, Funchal" required></label>
+        <label class="photo-upload" for="photos">
+          <strong>Adicionar fotografias</strong>
+          <span>Escolha uma ou várias fotos do objeto</span>
+          <input id="photos" name="photos" type="file" accept="image/*" multiple>
+        </label>
+        <button class="primary-button button-wide" type="submit">Publicar objeto perdido</button>
+        <p class="feedback" id="register-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <aside class="register-tip card" id="register-tip" hidden>
+      <p class="eyebrow">AJUDA</p>
+      <h2>Como preencher</h2>
+      <ol>
+        <li>Escolha se perdeu ou encontrou.</li>
+        <li>Escreva o nome do objeto.</li>
+        <li>Indique o local aproximado.</li>
+        <li>Clique no botão verde para publicar.</li>
+      </ol>
+    </aside>
+  </main>
+
+  <script>
+    const startChoice = document.querySelector("#start-choice");
+    const searchCheck = document.querySelector("#search-check");
+    const registerCard = document.querySelector("#register-form-card");
+    const registerTip = document.querySelector("#register-tip");
+    const currentType = document.querySelector("#current-type");
+    const submit = document.querySelector("#register-form button[type='submit']");
+
+    function showRegisterForm(type) {
+      startChoice.hidden = true;
+      searchCheck.hidden = true;
+      registerCard.hidden = false;
+      registerTip.hidden = false;
+      const isLost = type === "lost";
+      currentType.textContent = isLost
+        ? "Está a registar: objeto perdido"
+        : "Está a registar: objeto encontrado";
+      submit.firstChild.textContent = isLost
+        ? "Publicar objeto perdido "
+        : "Publicar objeto encontrado ";
+      document.querySelector("#description").focus();
+    }
+
+    document.querySelectorAll("[data-start-type]").forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.dataset.startType === "lost") {
+          startChoice.hidden = true;
+          searchCheck.hidden = false;
+          searchCheck.querySelector("h1").focus();
+          return;
+        }
+        showRegisterForm("found");
+      });
+    });
+
+    const requestedType = new URLSearchParams(window.location.search).get("type");
+    if (requestedType === "lost") {
+      showRegisterForm("lost");
+    }
+
+    const feedback = document.querySelector("#register-feedback");
+    document.querySelector("#register-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      feedback.textContent = "Objeto publicado neste protótipo. Pode vê-lo em “Os meus objetos”.";
+    });
+  </script>
+</body>
+</html>

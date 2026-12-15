@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados — Começar</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="painel.html"><span class="brand-icon"><img src="images/logo.svg" alt=""></span> achados<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a class="current" href="painel.html" aria-current="page">Começar</a>
+      <a href="objetos-perdidos.html">Procurar objeto</a>
+      <a href="registar.html">Registar objeto</a>
+      <a href="mensagens.html">Mensagens</a>
+      <a href="perfil.html">Os meus objetos</a>
+    </nav>
+    <a class="avatar" href="perfil.html" aria-label="Abrir os meus objetos">H</a>
+  </header>
+
+  <main class="page">
+    <section class="home-intro">
+      <div>
+        <p class="eyebrow">COMECE POR AQUI</p>
+        <h1>Olá! O que quer fazer?</h1>
+        <p>Escolha uma opção. Não precisa de saber usar tecnologia.</p>
+      </div>
+      <p class="home-help"><strong>Não sabe por onde começar?</strong><br>Escolha “Procurar um objeto” se perdeu alguma coisa.</p>
+    </section>
+
+    <section class="action-grid" aria-label="O que quer fazer">
+      <a class="action-card featured" href="objetos-perdidos.html">
+        <span class="action-icon"><img src="images/search.svg" alt=""></span>
+        <span><strong>Procurar um objeto perdido</strong><small>Ver todos os objetos e escolher o que é meu</small></span>
+      </a>
+      <a class="action-card" href="registar.html">
+        <span class="action-icon"><img src="images/plus.svg" alt=""></span>
+        <span><strong>Registar um objeto</strong><small>Perdi alguma coisa ou encontrei alguma coisa</small></span>
+      </a>
+      <a class="action-card" href="mensagens.html">
+        <span class="action-icon"><img src="images/message.svg" alt=""></span>
+        <span><strong>Ver as minhas mensagens</strong><small>Falar com quem encontrou o meu objeto</small></span>
+      </a>
+      <a class="action-card" href="perfil.html">
+        <span class="action-icon"><img src="images/check.svg" alt=""></span>
+        <span><strong>Ver os meus objetos</strong><small>Acompanhar o estado dos meus anúncios</small></span>
+      </a>
+    </section>
+
+    <section class="continue-section card" aria-labelledby="continue-title">
+      <h2 id="continue-title">Continuar onde estava</h2>
+      <div class="continue-grid">
+        <a class="continue-item" href="detalhe.html?object=phone">
+          <img src="images/phone.svg" alt="">
+          <span><strong>Telemóvel com capa preta</strong><small>Confirmar propriedade</small></span>
+        </a>
+        <a class="continue-item" href="mensagens.html">
+          <img src="images/message.svg" alt="">
+          <span><strong>Mensagem nova</strong><small>Utilizador anónimo #A12</small></span>
+        </a>
+        <a class="continue-item" href="perfil.html">
+          <img src="images/check.svg" alt="">
+          <span><strong>Os meus objetos</strong><small>Ver o estado atual</small></span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>Achados — uma comunidade, muitos reencontros.</span><a href="ajuda.html">Ajuda</a><a href="index.html">Sair</a></footer>
+</body>
+</html>

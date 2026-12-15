@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Achados — Os meus objetos</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="painel.html"><span class="brand-icon"><img src="images/logo.svg" alt=""></span> achados<span>.</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="painel.html">Começar</a>
+      <a href="objetos-perdidos.html">Procurar objeto</a>
+      <a href="registar.html">Registar objeto</a>
+      <a href="mensagens.html">Mensagens</a>
+      <a class="current" href="perfil.html" aria-current="page">Os meus objetos</a>
+    </nav>
+    <a class="avatar" href="perfil.html" aria-label="Abrir os meus objetos">H</a>
+  </header>
+
+  <main class="page">
+    <section class="profile-heading">
+      <div><p class="eyebrow">A SUA ÁREA</p><h1>Olá, Henrique!</h1><p>Acompanhe aqui o que perdeu, encontrou ou entregou.</p></div>
+      <a class="secondary-button" href="registar.html"><img class="button-icon" src="images/plus.svg" alt=""> Registar outro objeto</a>
+    </section>
+
+    <section class="profile-summary" aria-label="Resumo">
+      <article class="summary-card card"><span>Objetos à procura</span><strong>1</strong></article>
+      <article class="summary-card card"><span>Objetos guardados</span><strong>1</strong></article>
+      <article class="summary-card card"><span>Pontos ganhos</span><strong>120</strong></article>
+    </section>
+
+    <div class="profile-tabs" role="tablist" aria-label="Escolher o que ver">
+      <button class="profile-tab active" type="button" role="tab" aria-selected="true" aria-controls="panel-lost" data-panel="lost">O que perdi</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-found" data-panel="found">O que encontrei</button>
+      <button class="profile-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-dropoff" data-panel="dropoff">Entregas</button>
+    </div>
+
+    <section class="profile-panel card" id="panel-lost" role="tabpanel">
+      <h2>Objetos que estou a procurar</h2>
+      <p>Quando alguém encontrar o seu objeto, receberá uma mensagem.</p>
+      <article class="profile-object">
+        <span class="profile-object-icon"><img src="images/phone.svg" alt=""></span>
+        <span class="profile-object-copy"><strong>Telemóvel com capa preta</strong><small>Autocarro n.º 4 · 21/11</small></span>
+        <span class="profile-object-state">À procura</span>
+      </article>
+      <a class="secondary-button" href="objetos-perdidos.html">Ver objetos perdidos</a>
+    </section>
+
+    <section class="profile-panel card" id="panel-found" role="tabpanel" hidden>
+      <h2>Objetos que encontrei</h2>
+      <p>Veja o estado e converse com a pessoa que perdeu o objeto.</p>
+      <article class="profile-object">
+        <span class="profile-object-icon"><img src="images/key.svg" alt=""></span>
+        <span class="profile-object-copy"><strong>Chaves com porta-chaves azul</strong><small>Rua [X] · 22/11</small></span>
+        <span class="profile-object-state done">Guardado</span>
+      </article>
+      <a class="secondary-button" href="mensagens.html">Abrir mensagens</a>
+    </section>
+
+    <section class="profile-panel card" id="panel-dropoff" role="tabpanel" hidden>
+      <h2>Entregas concluídas</h2>
+      <p>Quando o objeto for levantado, clique em “Marcar entregue”.</p>
+      <article class="profile-object delivery-row">
+        <span class="profile-object-icon"><img src="images/key.svg" alt=""></span>
+        <span class="profile-object-copy"><strong>Chaves</strong><small>Café [X] · Guardado</small></span>
+        <button class="delivery-button" type="button">Marcar entregue</button>
+      </article>
+      <article class="profile-object delivery-row">
+        <span class="profile-object-icon"><img src="images/bag.svg" alt=""></span>
+        <span class="profile-object-copy"><strong>Mochila</strong><small>Biblioteca [X] · Guardada</small></span>
+        <button class="delivery-button" type="button">Marcar entregue</button>
+      </article>
+    </section>
+
+    <section class="rewards-section card" aria-labelledby="rewards-title">
+      <div class="rewards-heading">
+        <div>
+          <p class="eyebrow">RECOMPENSAS</p>
+          <h2 id="rewards-title">Pontos, conquistas e promoções</h2>
+        </div>
+        <span class="points-badge">120 pontos</span>
+      </div>
+
+      <div class="rewards-grid">
+        <article class="points-card">
+          <strong>Próxima recompensa</strong>
+          <p>Faltam 80 pontos para desbloquear uma promoção especial.</p>
+          <div class="points-progress" role="progressbar" aria-label="Progresso para a próxima recompensa" aria-valuemin="0" aria-valuemax="200" aria-valuenow="120">
+            <span style="width: 60%"></span>
+          </div>
+          <small>120 / 200 pontos</small>
+        </article>
+
+        <article class="achievements-card">
+          <strong>Conquistas</strong>
+          <div class="achievement-list">
+            <span class="achievement unlocked"><b>✓</b> Primeira entrega</span>
+            <span class="achievement unlocked"><b>✓</b> Bom vizinho</span>
+            <span class="achievement"><b>★</b> 5 objetos encontrados</span>
+          </div>
+        </article>
+
+        <article class="promotion-card">
+          <span class="promotion-label">PROMOÇÃO DISPONÍVEL</span>
+          <strong>10% num café parceiro</strong>
+          <p>Use 200 pontos para obter o desconto.</p>
+          <button class="secondary-button" type="button" disabled>Precisa de 80 pontos</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabs = [...document.querySelectorAll(".profile-tab")];
+    const panels = [...document.querySelectorAll(".profile-panel")];
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((option) => {
+          const active = option === tab;
+          option.classList.toggle("active", active);
+          option.setAttribute("aria-selected", String(active));
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.id !== `panel-${tab.dataset.panel}`;
+        });
+      });
+    });
+    document.querySelectorAll(".delivery-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const row = button.closest(".delivery-row");
+        row.querySelector(".profile-object-copy small").textContent = "Entregue hoje";
+        button.textContent = "Entregue";
+        button.disabled = true;
+      });
+    });
+  </script>
+</body>
+</html>
